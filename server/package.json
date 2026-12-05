@@ -1,0 +1,25 @@
+{
+  "name": "pathpilot-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.2",
+    "pathpilot": "file:..",
+    "socket.io": "^4.8.4"
+  },
+  "type": "module",
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}

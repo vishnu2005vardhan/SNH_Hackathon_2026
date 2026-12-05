@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body {
+  @apply bg-ink-950 text-slate-200 font-sans antialiased;
+  overflow: hidden;
+}
+
+/* ---------- cinematic backdrop ---------- */
+.aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.aurora::before, .aurora::after, .aurora span {
+  content: ''; position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .45;
+}
+.aurora::before { width: 60vw; height: 60vw; left: -15vw; top: -25vw; background: radial-gradient(circle, #6d28d9 0%, transparent 65%); animation: drift 22s ease-in-out infinite alternate; }
+.aurora::after { width: 55vw; height: 55vw; right: -18vw; bottom: -25vw; background: radial-gradient(circle, #0891b2 0%, transparent 65%); animation: drift 26s ease-in-out infinite alternate-reverse; }
+.aurora span { width: 35vw; height: 35vw; left: 40vw; top: 30vh; background: radial-gradient(circle, #db2777 0%, transparent 70%); opacity: .18; animation: drift 30s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(6vw, 4vh) scale(1.12); } }
+
+.gridlines {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(148,163,184,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+/* ---------- glass ---------- */
+.glass { background: linear-gradient(180deg, rgba(23,27,58,.72), rgba(12,14,32,.72)); backdrop-filter: blur(18px); border: 1px solid rgba(148,163,184,.12); }
+.glass-strong { background: linear-gradient(180deg, rgba(28,33,70,.9), rgba(13,15,36,.92)); backdrop-filter: blur(22px); border: 1px solid rgba(148,163,184,.16); }
+.ring-gradient { position: relative; }
+.ring-gradient::before {
+  content: ''; position: absolute; inset: -1.5px; border-radius: inherit; padding: 1.5px;
+  background: conic-gradient(from var(--a, 0deg), #8b5cf6, #22d3ee, #a3e635, #f472b6, #8b5cf6);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin 6s linear infinite; pointer-events: none;
+}
+@property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes spin { to { --a: 360deg; } }
+
+.text-gradient { background: linear-gradient(92deg, #c4b5fd 0%, #67e8f9 45%, #bef264 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- Ghost cursor target highlight ---------- */
+.pilot-focus { outline: 2px solid #22d3ee !important; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(34,211,238,.18), 0 0 32px rgba(34,211,238,.55) !important; transition: box-shadow .2s, outline .2s; border-radius: 10px; }
+
+/* ---------- host app look ---------- */
+.app-panel { background: rgba(15,18,40,.78); border: 1px solid rgba(148,163,184,.10); }
+.pill { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold; }
+.input { @apply rounded-lg bg-ink-800/80 border border-white/10 px-3 py-2 text-sm text-slate-100 outline-none focus:border-pilot-cyan/60; }
+.btn { @apply inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition active:scale-[.98] disabled:opacity-40 disabled:cursor-not-allowed; }
+.btn-primary { @apply btn bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-glow hover:brightness-110; }
+.btn-ghost { @apply btn bg-white/5 text-slate-200 border border-white/10 hover:bg-white/10; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(148,163,184,.18); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- React Flow dark ---------- */
+.react-flow__attribution { display: none; }
+.react-flow__edge-path { stroke: rgba(148,163,184,.35); stroke-width: 2; }
+.react-flow__edge.animated .react-flow__edge-path { stroke: #22d3ee; }
+.react-flow__handle { opacity: 0; }
+
+.scan { position: relative; overflow: hidden; }
+.scan::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(34,211,238,.18), transparent); transform: translateX(-100%); animation: scan 1.6s ease-in-out infinite; }
+@keyframes scan { to { transform: translateX(100%); } }
+
+.caret::after { content: '▍'; margin-left: 2px; animation: blink 1s steps(1) infinite; color: #22d3ee; }
+@keyframes blink { 50% { opacity: 0; } }

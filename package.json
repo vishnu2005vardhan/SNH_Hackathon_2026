@@ -1,0 +1,14 @@
+{
+  "name": "pathpilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PathPilot — intent-native web navigation (SNH'26 · SNH-WD-05 WebIntentOS)",
+  "scripts": {
+    "install-all": "npm --prefix server install && npm --prefix client install",
+    "build": "npm run install-all && npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev"
+  },
+  "engines": { "node": ">=18" }
+}
